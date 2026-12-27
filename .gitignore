@@ -13,5 +13,5 @@ __pycache__/
 data/
 *.nii.gz
 helloworld_work_dir/
-.pth
+*.pth
 
