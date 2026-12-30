@@ -1,3 +1,13 @@
+# Important Implementation Reminders:
+For a given patient's `.nii.gz` file:
+`frame_index = z * n_phases + t`
+- `z` is slice index, from `0` to `n_slices - 1` (varies per file, roughly 9–13 slices → `z = 0..8` to `0..12`; `z = 0` is apex, higher `z` is base)
+- `t` is time phase, from `0` to `n_phases - 1` (varies per file — commonly `25` or `30`, possibly `50` on a few outliers)
+- Always look up `n_phases` per patient from the JSON metadata rather than hardcoding, then compute `n_slices = n_frames // n_phases`
+
+
+
+
 ## how to run:
 
 ### Google Colab (recommended):
